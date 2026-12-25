@@ -1,16 +1,41 @@
-# React + Vite
+# Background Changer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app. Click a color button and the page background changes.
 
-Currently, two official plugins are available:
+## Built with
+React, Vite, Tailwind CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## React concepts used
 
-## React Compiler
+### Component
+A function that returns UI. Here, `App` is a component.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### JSX
+Lets us write HTML-like code inside JavaScript.
 
-## Expanding the ESLint configuration
+### Hooks
+Special React functions, starting with `use`, that give extra powers to a component.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### useState
+A hook that stores a value which can change.
+`const [color, setColor] = useState("olive")`
+- `color`: the current value
+- `setColor`: the function that changes it
+- `"olive"`: the starting value
+
+Changing a normal variable does not update the screen. Calling `setColor` with a new color makes React render again.
+
+### onClick
+Runs a function when a button is clicked: `onClick={() => setColor("red")}`
+
+The arrow function makes it run only on click, not while the page is loading.
+
+### Dynamic style
+`style={{ backgroundColor: color }}`
+The background follows the value of `color`.
+
+## Run it
+```
+npm install
+npm run dev
+```
